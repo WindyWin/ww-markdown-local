@@ -253,6 +253,7 @@ function RecursiveFileTree({
                           onRenameSubmit(e.currentTarget.value);
                         if (e.key === "Escape") setRenamingItem(null);
                       }}
+                      // biome-ignore lint/a11y/noAutofocus: <explanation>
                       autoFocus
                       className="bg-transparent border border-gray-500 rounded px-1 flex-1"
                       onClick={(e) => e.stopPropagation()}
@@ -323,6 +324,7 @@ function RecursiveFileTree({
                         onRenameSubmit(e.currentTarget.value);
                       if (e.key === "Escape") setRenamingItem(null);
                     }}
+                    // biome-ignore lint/a11y/noAutofocus: <explanation>
                     autoFocus
                     className="bg-transparent border border-gray-500 rounded px-1 flex-1"
                     onClick={(e) => e.stopPropagation()}

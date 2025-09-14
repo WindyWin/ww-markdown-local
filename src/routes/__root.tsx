@@ -1,4 +1,3 @@
-import { TanstackDevtools } from "@tanstack/react-devtools";
 import {
   HeadContent,
   Scripts,
@@ -12,13 +11,9 @@ import StoreDevtools from "../lib/demo-store-devtools";
 
 import appCss from "../styles.css?url";
 
-import FileExplorer from "@/components/FileExplorer";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
+import { CollapsibleFileExplorer } from "@/components/CollapsibleFileExplorer";
 import { Toaster } from "@/components/ui/sonner";
+import { TanstackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 
 interface MyRouterContext {
@@ -57,17 +52,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body suppressHydrationWarning>
-        <ResizablePanelGroup
-          direction="horizontal"
-          className="max-w-full min-h-screen rounded-lg border"
-        >
-          <ResizablePanel defaultSize={20}>
-            <FileExplorer />
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={80}>{children}</ResizablePanel>
-        </ResizablePanelGroup>
+      <body className="h-[100dvh]" suppressHydrationWarning>
+        <div className="flex h-full">
+          <CollapsibleFileExplorer />
+          <main className="flex-1">
+          {children}
+          </main>
+        </div>
         {/* <Header /> */}
         <TanstackDevtools
           config={{
